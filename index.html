@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>SAM TEA — Чайный шоурум</title>
+
+<style>
+:root{
+    --cream:#f7f0e6;
+    --light:#fffaf4;
+    --brown:#5a3e2b;
+    --dark:#2e1f16;
+    --accent:#9c6b43;
+    --gold:#d4b08a;
+    --shadow: 0 12px 30px rgba(0,0,0,0.12);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family: Arial, Helvetica, sans-serif;
+    background:var(--cream);
+    color:var(--dark);
+    line-height:1.6;
+}
+
+/* NAVBAR */
+nav{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(255,250,244,0.92);
+    backdrop-filter: blur(12px);
+    box-shadow:0 4px 12px rgba(0,0,0,0.06);
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    letter-spacing:3px;
+    color:var(--brown);
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:28px;
+}
+
+nav a{
+    text-decoration:none;
+    color:var(--brown);
+    font-weight:600;
+    transition:0.3s;
+}
+
+nav a:hover{
+    color:var(--accent);
+}
+
+/* HERO */
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:40px 20px;
+    background:
+        linear-gradient(rgba(90,62,43,0.45), rgba(46,31,22,0.65)),
+        url("https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=1600&q=80");
+    background-size:cover;
+    background-position:center;
+    color:white;
+}
+
+.hero-content{
+    max-width:850px;
+}
+
+.hero h1{
+    font-size:clamp(40px,6vw,78px);
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.hero p{
+    font-size:20px;
+    margin-bottom:35px;
+    opacity:0.95;
+}
+
+.cta-btn{
+    display:inline-block;
+    padding:18px 36px;
+    background:var(--gold);
+    color:var(--dark);
+    border-radius:40px;
+    text-decoration:none;
+    font-weight:bold;
+    box-shadow:var(--shadow);
+    transition:all 0.3s ease;
+}
+
+.cta-btn:hover{
+    transform:translateY(-4px) scale(1.03);
+    background:#e4c49f;
+}
+
+/* SECTIONS */
+section{
+    padding:90px 8%;
+}
+
+.section-title{
+    text-align:center;
+    font-size:42px;
+    margin-bottom:20px;
+    color:var(--brown);
+}
+
+.section-subtitle{
+    text-align:center;
+    max-width:900px;
+    margin:0 auto 50px;
+    font-size:18px;
+}
+
+/* ABOUT */
+.about-box{
+    background:var(--light);
+    padding:40px;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+}
+
+/* MENU */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));
+    gap:28px;
+}
+
+.card{
+    background:white;
+    padding:28px;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+    transition:all 0.35s ease;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card h3{
+    color:var(--brown);
+    margin-bottom:14px;
+    font-size:24px;
+}
+
+.price{
+    margin-top:18px;
+    font-size:22px;
+    font-weight:bold;
+    color:var(--accent);
+}
+
+/* CONTACT */
+.contact-box{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(300px, 1fr));
+    gap:30px;
+}
+
+.contact-card{
+    background:white;
+    padding:30px;
+    border-radius:24px;
+    box-shadow:var(--shadow);
+}
+
+.contact-card h3{
+    margin-bottom:15px;
+    color:var(--brown);
+}
+
+footer{
+    text-align:center;
+    padding:30px;
+    background:var(--brown);
+    color:white;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+    nav{
+        flex-direction:column;
+        gap:14px;
+    }
+
+    nav ul{
+        gap:16px;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    .hero p{
+        font-size:18px;
+    }
+
+    section{
+        padding:70px 5%;
+    }
+
+    .section-title{
+        font-size:32px;
+    }
+}
+</style>
+</head>
+<body>
+
+<nav>
+    <div class="logo">SAM TEA</div>
+    <ul>
+        <li><a href="#home">Главная</a></li>
+        <li><a href="#about">О нас</a></li>
+        <li><a href="#menu">Меню</a></li>
+        <li><a href="#contact">Контакты</a></li>
+    </ul>
+</nav>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Чай, который меняет состояние</h1>
+        <p>
+            Пространство для знакомства с лучшими китайскими чаями.
+            Дегустации, чайные церемонии и уникальная атмосфера SAM TEA.
+        </p>
+        <a href="#menu" class="cta-btn">Попробовать чай</a>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">О компании</h2>
+    <p class="section-subtitle">
+        SAM TEA — это специализированный чайный шоурум, созданный из любви к китайской чайной культуре.
+    </p>
+
+    <div class="about-box">
+        <p>
+            Мы начали как небольшое сообщество любителей качественного китайского чая и постепенно
+            выросли в пространство, где можно не просто купить чай, а прожить настоящий чайный опыт.
+            Мы лично отбираем сырьё у проверенных производителей, изучаем терруар, сезонность и
+            особенности обработки каждого листа.
+        </p>
+        <br/>
+        <p>
+            Наша цель — сделать выдающийся чай доступным каждому и показать,
+            что чай — это не просто напиток, а инструмент для концентрации,
+            отдыха и глубокого общения.
+        </p>
+    </div>
+</section>
+
+<section id="menu">
+    <h2 class="section-title">Фирменные позиции</h2>
+    <p class="section-subtitle">
+        Чайная карта, с которой стоит начать знакомство.
+    </p>
+
+    <div class="menu-grid">
+        <div class="card">
+            <h3>Сы Цзы Чунь</h3>
+            <p>Лёгкий тайваньский улун с ароматом сирени, сливочностью и мягкой сладостью.</p>
+            <div class="price">950 ₽ / 50г</div>
+        </div>
+
+        <div class="card">
+            <h3>ГАБА Алишань</h3>
+            <p>Насыщенный улун с карамельными, фруктовыми и медовыми нотами.</p>
+            <div class="price">1450 ₽ / 50г</div>
+        </div>
+
+        <div class="card">
+            <h3>Шу Пуэр 2016</h3>
+            <p>Глубокий древесный вкус, ореховые оттенки и плотное тело настоя.</p>
+            <div class="price">1200 ₽ / 50г</div>
+        </div>
+
+        <div class="card">
+            <h3>Да Хун Пао</h3>
+            <p>Легендарный утёсный улун с минеральностью и долгим послевкусием.</p>
+            <div class="price">1700 ₽ / 50г</div>
+        </div>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Контакты</h2>
+
+    <div class="contact-box">
+        <div class="contact-card">
+            <h3>Часы работы</h3>
+            <p>Пн–Пт: 11:00 – 21:00</p>
+            <p>Сб–Вс: 12:00 – 22:00</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Адрес</h3>
+            <p>Москва, центр города</p>
+            <p>Точный адрес уточняйте при записи</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>Связаться с нами</h3>
+            <p>+7 (999) 123-45-67</p>
+            <p>hello@samtea.ru</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    © 2026 SAM TEA — Чай как искусство
+</footer>
+
+</body>
+</html>
